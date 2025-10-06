@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<body>
+<div layout:fragment="content">
+    <h1>Task Details</h1>
+
+    <p><strong>ID:</strong> <span th:text="${task.id}"></span></p>
+    <p><strong>Name:</strong> <span th:text="${task.name}"></span></p>
+    <p><strong>Description:</strong> <span th:text="${task.description}"></span></p>
+    <p><strong>Deadline:</strong> <span th:text="${task.deadlineDate}"></span></p>
+    <p><strong>Completed:</strong> <span th:text="${task.completed ? 'Yes' : 'No'}"></span></p>
+
+    <a class="btn btn-warning" th:href="@{/tasks/{id}/edit(id=${task.id})}">Edit</a>
+    <a class="btn btn-danger" th:href="@{/tasks/{id}/delete(id=${task.id})}">Delete</a>
+    <a class="btn btn-secondary" th:href="@{/tasks}">Back</a>
+</div>
+</body>
+</html>
